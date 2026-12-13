@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="post">
+  <h1 class="post-title">{{ page.title | escape }}</h1>
+  {% assign entry = page %}
+  {% include date.html %}
+  {{ content }}
+</article>
+{% if page.previous or page.next %}
+<nav class="adjacent" aria-label="Adjacent posts">
+  {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+  {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+</nav>
+{% endif %}

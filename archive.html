@@ -1,0 +1,13 @@
+---
+layout: page
+title: Archive
+permalink: /archive/
+---
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+  <h2 id="y{{ year.name }}">{{ year.name }}</h2>
+  {% assign posts = year.items %}
+  {% include list.html %}
+{% else %}
+  <p class="empty">No posts yet.</p>
+{% endfor %}

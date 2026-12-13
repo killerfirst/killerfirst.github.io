@@ -1,0 +1,24 @@
+---
+layout: default
+title: Home
+---
+<div class="posts">
+  {% assign entries = paginator.posts | default: site.posts %}
+  {% for post in entries %}
+    <article class="post">
+      <h1 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h1>
+      {% assign entry = post %}
+      {% include date.html %}
+      {{ post.content }}
+    </article>
+  {% else %}
+    <h1 class="page-title">Recent posts</h1>
+    <p class="empty">No posts yet.</p>
+  {% endfor %}
+</div>
+{% if paginator.total_pages > 1 %}
+  <nav class="adjacent" aria-label="Pagination">
+    {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">← Older posts</a>{% endif %}
+    {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">Newer posts →</a>{% endif %}
+  </nav>
+{% endif %}

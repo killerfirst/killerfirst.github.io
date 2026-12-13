@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  {% include head.html %}
+  <body>
+    <div class="container content">
+      <header class="masthead">
+        <div class="heading">
+          <div>
+            <div class="masthead-title"><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></div>
+            <p>{{ site.tagline | escape }}</p>
+          </div>
+          <div class="identity" aria-hidden="true">\(\displaystyle \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}\)</div>
+        </div>
+        <nav aria-label="Main">
+          <a href="{{ '/' | relative_url }}"{% if page.title == "Home" %} aria-current="page"{% endif %}>Home</a>
+          <a href="{{ '/archive/' | relative_url }}"{% if page.url == "/archive/" %} aria-current="page"{% endif %}>Archive</a>
+          <a href="{{ '/categories/' | relative_url }}"{% if page.url == "/categories/" %} aria-current="page"{% endif %}>Categories</a>
+          <a class="feed" href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml">Subscribe<span> to feed</span></a>
+        </nav>
+      </header>
+      <div class="columns">
+        <main>{{ content }}</main>
+        <aside aria-label="Index">
+          {% if site.categories.size > 0 %}
+            <h2>Categories</h2>
+            <ul>
+              {% assign topics = site.categories | sort %}
+              {% for topic in topics %}
+                <li><a href="{{ '/categories/' | relative_url }}#{{ topic[0] | slugify }}">{{ topic[0] | escape }}</a> ({{ topic[1].size }})</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if site.posts.size > 0 %}
+            <h2>Archives</h2>
+            <ul>
+              {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+              {% for year in years %}
+                <li><a href="{{ '/archive/' | relative_url }}#y{{ year.name }}">{{ year.name }}</a> ({{ year.items.size }})</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <h2>Mathematical links</h2>
+          <ul>
+            <li><a href="https://arxiv.org/archive/math">arXiv Mathematics</a></li>
+            <li><a href="https://mathoverflow.net/">MathOverflow</a></li>
+            <li><a href="https://zbmath.org/">zbMATH Open</a></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>

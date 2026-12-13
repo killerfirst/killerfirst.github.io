@@ -1,0 +1,33 @@
+title: Mathematical Notes
+tagline: Problems, proofs, and observations in mathematics.
+description: Problems, proofs, and observations in mathematics.
+lang: en
+url: "https://killerfirst.github.io"
+baseurl: ""
+permalink: /:year/:month/:day/:title/
+timezone: Asia/Shanghai
+future: false
+show_drafts: false
+markdown: kramdown
+kramdown:
+  math_engine: mathjax
+plugins:
+  - jekyll-feed
+  - jekyll-paginate
+paginate: 5
+paginate_path: "/page:num/"
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - LICENSE-Poole.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - Publish.cmd
+  - Publish.ps1

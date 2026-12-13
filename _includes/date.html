@@ -1,0 +1,6 @@
+<p class="post-date">
+  <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%-d %B %Y" }}</time>
+  {% if entry.categories.size > 0 %} in
+    {% for topic in entry.categories %}<a href="{{ '/categories/' | relative_url }}#{{ topic | slugify }}">{{ topic | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+  {% endif %}
+</p>
