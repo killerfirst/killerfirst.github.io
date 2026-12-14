@@ -8,6 +8,11 @@
           <div>
             <div class="masthead-title"><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></div>
             <p>{{ site.tagline | escape }}</p>
+            <p class="byline">
+              <strong>{{ site.profile.name | escape }}</strong>
+              <span>{{ site.profile.school | escape }}</span>
+              <a href="{{ site.profile.github | escape }}" rel="me">GitHub</a>
+            </p>
           </div>
           <div class="identity" aria-hidden="true">\(\displaystyle \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}\)</div>
         </div>

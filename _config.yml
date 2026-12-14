@@ -2,6 +2,10 @@ title: Mathematical Notes
 tagline: Problems, proofs, and observations in mathematics.
 description: Problems, proofs, and observations in mathematics.
 lang: en
+profile:
+  name: Wei
+  school: South China University of Technology
+  github: https://github.com/killerfirst
 url: "https://killerfirst.github.io"
 baseurl: ""
 permalink: /:year/:month/:day/:title/
